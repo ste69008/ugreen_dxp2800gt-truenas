@@ -1,7 +1,7 @@
 # Upstream source
 
 `ug_201x.c` and `leds-sio-201x.c` in this directory are unmodified copies of
-UGREEN's GPL kernel sources for the IT8987-based Super I/O chip used on the
+UGREEN's GPL kernel sources for the Chipsea CS201x Super I/O chip (chip ID `0x2011`) used on the
 DXP2800GT (fan/PWM control, temperature sensors and front-panel LEDs).
 
 - Upstream repository: https://github.com/ugreen-opensource/kernel-6.12/tree/main/drivers/ugreen

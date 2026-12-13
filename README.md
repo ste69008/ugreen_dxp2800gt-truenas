@@ -6,8 +6,11 @@ Fan and front-panel LED control for the **UGREEN DXP2800GT** NAS running
 ## Why this exists
 
 The DXP2800GT's fans, temperature sensors and front-panel LEDs (power,
-disk1, disk2, network) are all driven by an IT8987-family Super I/O chip
-that TrueNAS SCALE has no built-in driver for. UGREEN publishes a GPL kernel
+disk1, disk2, network) are all driven by a **Chipsea CS201x** Super I/O /
+embedded controller (chip ID `0x2011`, `CS201X_ID` in UGREEN's source) that
+TrueNAS SCALE has no built-in driver for. Despite the `/proc/it86` name the
+vendor driver uses, it is not an ITE chip: the upstream `it87` driver does
+not handle it. UGREEN publishes a GPL kernel
 driver for it, but it isn't packaged for TrueNAS and isn't wired into any
 standard Linux fan-control tooling out of the box. This repo compiles that
 driver out-of-tree, exposes it through the standard `hwmon` kernel
